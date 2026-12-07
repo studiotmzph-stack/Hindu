@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0c1118" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Pretempo 2026" />
+  <meta name="description" content="Calendario, registro diario, cargas y anotaciones de la pretemporada 2026 de Hindu." />
+  <title>Pretemporada 2026 · Hindu — Constancia diaria</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">H</div>
+        <div>
+          <div class="brand-title">PRETEMPORADA</div>
+          <div class="brand-sub">2026 · Hindu · 9 semanas</div>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Navegación principal">
+        <button class="nav-item active" data-view="hoy">
+          <span class="nav-icon" data-icon="target"></span><span>Hoy</span>
+        </button>
+        <button class="nav-item" data-view="calendario">
+          <span class="nav-icon" data-icon="calendar"></span><span>Calendario</span>
+        </button>
+        <button class="nav-item" data-view="progreso">
+          <span class="nav-icon" data-icon="chart"></span><span>Progreso</span>
+        </button>
+        <button class="nav-item" data-view="plan">
+          <span class="nav-icon" data-icon="book"></span><span>El plan</span>
+        </button>
+        <button class="nav-item" data-view="ajustes">
+          <span class="nav-icon" data-icon="settings"></span><span>Ajustes</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-card" id="sidebarMini"></div>
+
+      <div class="sidebar-foot">
+        <span class="pos-dot"></span>
+        <span id="sidebarPos">3/4</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <div class="topbar-kicker" id="topbarKicker">PRETEMPORADA 2026</div>
+          <h1 id="topbarTitle">Hoy</h1>
+        </div>
+        <div class="topbar-right">
+          <div class="date-pill" id="topbarDate"></div>
+          <button class="icon-btn" data-action="open-day" id="todayBtn" title="Abrir día de hoy" aria-label="Abrir día de hoy"></button>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="view" id="view-hoy"></section>
+        <section class="view" id="view-calendario" hidden></section>
+        <section class="view" id="view-progreso" hidden></section>
+        <section class="view" id="view-plan" hidden></section>
+        <section class="view" id="view-ajustes" hidden></section>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="dayModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <div>
+          <div class="modal-kicker" id="modalKicker"></div>
+          <h2 id="modalTitle"></h2>
+        </div>
+        <button class="icon-btn" data-action="close-modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-foot" id="modalFoot"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <input type="file" id="importFile" accept="application/json" hidden />
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
