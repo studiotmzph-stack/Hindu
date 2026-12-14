@@ -7,10 +7,11 @@
 const PLAN_DATA = (function () {
   'use strict';
 
-  // El PDF original arranca el 08/12/2025. Las fechas se corrieron 371 días
-  // para que la semana tipo coincida con el calendario actual: lunes 14/12/2026.
-  const START = '2026-12-14';
-  const END = '2027-02-12';
+  // El PDF original arranca el 08/12/2025. Las fechas se corrieron 364 días
+  // para que la semana tipo coincida con el calendario actual:
+  // la pretemporada arranca el lunes 07/12/2026 (hoy, 14/12, es semana 2).
+  const START = '2026-12-07';
+  const END = '2027-02-05';
   const TOTAL_WEEKS = 9;
 
   const POSITIONS = [
@@ -30,9 +31,9 @@ const PLAN_DATA = (function () {
   };
 
   const WEEK_LABELS = {
-    1: '14/12 – 18/12', 2: '21/12 – 25/12', 3: '28/12 – 01/01',
-    4: '04/01 – 08/01', 5: '11/01 – 15/01', 6: '18/01 – 22/01',
-    7: '25/01 – 29/01', 8: '01/02 – 05/02', 9: '08/02 – 12/02'
+    1: '07/12 – 11/12', 2: '14/12 – 18/12', 3: '21/12 – 25/12',
+    4: '28/12 – 01/01', 5: '04/01 – 08/01', 6: '11/01 – 15/01',
+    7: '18/01 – 22/01', 8: '25/01 – 29/01', 9: '01/02 – 05/02'
   };
 
   /* ---------- Utilidades de fecha (sin precisiones de zona horaria) ---------- */
@@ -271,9 +272,9 @@ const PLAN_DATA = (function () {
       intro: 'Carrera continua para construir base física.',
       columns: ['Semanas / fechas', '3/4', 'Forwards (2da, 3ra + Hookers)', 'Pilares'],
       rows: [
-        ['1-2-3 · 14/12 al 01/01', '8 km · 4’45’’', '8 km · 5’15’’', '6 km · 5’15’’'],
-        ['4-5-6 · 04/01 al 22/01', '6 km · 4’30’’', '6 km · 5’00’’', '5 km · 5’'],
-        ['7-8-9 · 25/01 al 12/02', '5 km · 4’15’’', '5 km · 4’45’’', '4 km · 4’45’’']
+        ['1-2-3 · 07/12 al 25/12', '8 km · 4’45’’', '8 km · 5’15’’', '6 km · 5’15’’'],
+        ['4-5-6 · 28/12 al 15/01', '6 km · 4’30’’', '6 km · 5’00’’', '5 km · 5’'],
+        ['7-8-9 · 18/01 al 05/02', '5 km · 4’15’’', '5 km · 4’45’’', '4 km · 4’45’’']
       ],
       notes: ['En la semana tipo el fondo se hace los jueves hasta la semana 5; desde la semana 6 el jueves pasa a ser de cuestas.']
     },
@@ -283,11 +284,11 @@ const PLAN_DATA = (function () {
       intro: 'Trabajo por repeticiones para aprender a correr a distintas intensidades.',
       columns: ['Semanas / fechas', '3/4 + 2das/3ras + Hookers', 'Pilares', 'Recuperación'],
       rows: [
-        ['1-2 · 14/12 al 25/12', '10 reps · 65%', '8 reps · 65%', '1’15’’'],
-        ['3-4 · 28/12 al 08/01', '8 reps · 70%', '8 reps · 70%', '1’30’’'],
-        ['5-6 · 11/01 al 22/01', '7 reps · 75%', '7 reps · 80%', '1’45’’'],
-        ['7-8 · 25/01 al 05/02', '6 reps · 80%', '6 reps · 80%', '2’00’’'],
-        ['9 · 08/02 al 12/02', '5 reps · 85%', '5 reps · 85%', '2’30’’']
+        ['1-2 · 07/12 al 18/12', '10 reps · 65%', '8 reps · 65%', '1’15’’'],
+        ['3-4 · 21/12 al 01/01', '8 reps · 70%', '8 reps · 70%', '1’30’’'],
+        ['5-6 · 04/01 al 15/01', '7 reps · 75%', '7 reps · 80%', '1’45’’'],
+        ['7-8 · 18/01 al 29/01', '6 reps · 80%', '6 reps · 80%', '2’00’’'],
+        ['9 · 01/02 al 05/02', '5 reps · 85%', '5 reps · 85%', '2’30’’']
       ],
       notes: ['Cómo calcular el % de intensidad: correr 1 repetición a máxima velocidad (tu 100%), pasar todo a segundos y dividir por el porcentaje (ej.: 60 ÷ 0,65 = 92,3 s → 1’32’’).']
     },
@@ -311,13 +312,13 @@ const PLAN_DATA = (function () {
       title: '4 · Cuestas',
       intro: 'Se usa la nueva cuesta — Espacio Zamora. A partir de la semana 6 hasta la semana 9.',
       columns: ['Semanas / fechas', 'Distancia', 'Intensidad', 'Repeticiones', 'Recuperación', 'Entre series'],
-      rows: [['6-7-8-9 · 18/01 al 12/02', '30 m (toda la cuesta)', '90%', '10', 'Misma distancia, trote cuesta abajo', '3’–5’']],
+      rows: [['6-7-8-9 · 11/01 al 05/02', '30 m (toda la cuesta)', '90%', '10', 'Misma distancia, trote cuesta abajo', '3’–5’']],
       notes: ['Técnica: buena elevación de rodilla, impulso y acción de brazos.']
     },
     {
       id: 'velocidad',
       title: '5 · Velocidad (sub maximal 90–95%)',
-      intro: 'Comienza en la semana 7 hasta la semana 9 (25/01/2027 al 12/02/2027).',
+      intro: 'Comienza en la semana 7 hasta la semana 9 (18/01/2027 al 05/02/2027).',
       columns: ['Trabajo', 'Detalle'],
       rows: [
         ['Series', '2 series × 5 repeticiones × 60 m'],
@@ -333,9 +334,9 @@ const PLAN_DATA = (function () {
       intro: 'Trabajo de martes. Intensidad creciente por bloque de semanas.',
       columns: ['Semanas / fechas', '3/4 + 2das/3ras + Hookers', 'Pilares', 'Recuperación', 'Intensidad'],
       rows: [
-        ['1-2-3 · 14/12/26 al 01/01/27', '1×600 (8’) · 2×500 (7’) · 3×400 (6’)', '1×600 (8’) · 1×500 (7’) · 3×400 (6’)', '8’ / 7’ / 6’', '75%'],
-        ['4-5-6 · 04/01/27 al 22/01/27', '1×500 (8’) · 2×400 (7’) · 3×300 (6’)', '1×500 (8’) · 3×400 (7’)', '8’ / 7’ / 6’', '80%'],
-        ['7-8-9 · 25/01/27 al 12/02/27', '2×500 (7’) · 3×400 (6’)', '1×400 (7’) · 1×500 (6’)', '7’ / 6’', '85%']
+        ['1-2-3 · 07/12/26 al 25/12/26', '1×600 (8’) · 2×500 (7’) · 3×400 (6’)', '1×600 (8’) · 1×500 (7’) · 3×400 (6’)', '8’ / 7’ / 6’', '75%'],
+        ['4-5-6 · 28/12/26 al 15/01/27', '1×500 (8’) · 2×400 (7’) · 3×300 (6’)', '1×500 (8’) · 3×400 (7’)', '8’ / 7’ / 6’', '80%'],
+        ['7-8-9 · 18/01/27 al 05/02/27', '2×500 (7’) · 3×400 (6’)', '1×400 (7’) · 1×500 (6’)', '7’ / 6’', '85%']
       ],
       notes: ['Cómo calcular el tiempo estimado: hacer 1 repetición a máxima velocidad, pasar a segundos y dividir por el porcentaje. Ej.: 600 m en 2’00’’ (120 s) al 75% → 160 s = 2’40’’.', 'La salida es siempre lanzada en cualquiera de las dos etapas.']
     },
@@ -358,15 +359,15 @@ const PLAN_DATA = (function () {
       intro: 'Semanas 1 a 9.',
       columns: ['Semana / fechas', 'Lunes', 'Miércoles', 'Viernes'],
       rows: [
-        ['1 · 14/12 al 18/12', '5×10', '6×10', '5×10'],
-        ['2 · 21 al 25/12', '5×8', '6×8', '5×8'],
-        ['3 · 28/12 al 01/01', '8–8–6–6–6–6', '8–8–6–6–6–6', '8–8–6–6–6–6'],
-        ['4 · 04/01 al 08/01', '5×6', '6×6', '5×6'],
-        ['5 · 11/01 al 15/01', '5×5', '6×5', '5×5'],
-        ['6 · 18/01 al 22/01', '6–5–5–5–5', '6–5–5–5–5', '6–5–5–5–5'],
-        ['7 · 25/01 al 29/01', '6–5–4–3–3–3', '6–5–4–3–3–3', '6–5–4–3–3–3'],
-        ['8 · 01/02 al 05/02', '6–5–4–3–2–2', '6–5–4–3–2–2', '6–5–4–3–2–2'],
-        ['9 · 08/02 al 12/02', '6–5–4–3–2–1', '6–5–4–3–2–1', '6–5–4–3–2–1']
+        ['1 · 07/12 al 11/12', '5×10', '6×10', '5×10'],
+        ['2 · 14 al 18/12', '5×8', '6×8', '5×8'],
+        ['3 · 21 al 25/12', '8–8–6–6–6–6', '8–8–6–6–6–6', '8–8–6–6–6–6'],
+        ['4 · 28/12 al 01/01', '5×6', '6×6', '5×6'],
+        ['5 · 04/01 al 08/01', '5×5', '6×5', '5×5'],
+        ['6 · 11/01 al 15/01', '6–5–5–5–5', '6–5–5–5–5', '6–5–5–5–5'],
+        ['7 · 18/01 al 22/01', '6–5–4–3–3–3', '6–5–4–3–3–3', '6–5–4–3–3–3'],
+        ['8 · 25/01 al 29/01', '6–5–4–3–2–2', '6–5–4–3–2–2', '6–5–4–3–2–2'],
+        ['9 · 01/02 al 05/02', '6–5–4–3–2–1', '6–5–4–3–2–1', '6–5–4–3–2–1']
       ],
       notes: []
     },
@@ -388,7 +389,7 @@ const PLAN_DATA = (function () {
       id: 'semana',
       title: '8 · Nuestra semana',
       intro: 'Si sabés qué día es, sabés qué toca entrenar.',
-      columns: ['Día', 'Semanas 1-2-3-4-5 · 14/12/2026 al 15/01/2027', 'Semanas 6-7-8-9 · 18/01/2027 al 12/02/2027'],
+      columns: ['Día', 'Semanas 1-2-3-4-5 · 07/12/2026 al 08/01/2027', 'Semanas 6-7-8-9 · 11/01/2027 al 05/02/2027'],
       rows: [
         ['Lunes', 'Gimnasio', 'Gimnasio'],
         ['Martes', 'Resistencia a la Velocidad', 'Resistencia a la Velocidad'],

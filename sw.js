@@ -1,5 +1,5 @@
 /* Service worker: siempre sirve la versión más nueva; sin red usa la caché. */
-const CACHE = 'pretempo-2026-v3';
+const CACHE = 'pretempo-2026-v4';
 const FILES = [
   './',
   './index.html',

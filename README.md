@@ -44,7 +44,7 @@ Los datos se guardan en el dispositivo (`localStorage`); no se suben a ningún s
 ## 5. Qué incluye
 
 - **Hoy**: entrenamiento del día con las indicaciones del PDF, marcado de completado, anotaciones rápidas y peso corporal.
-- **Calendario**: dic 2026 / ene 2027 / feb 2027, coloreado por tipo de trabajo; clic en un día abre su ficha.
+- **Calendario**: dic 2026 / ene 2027 / feb 2027, coloreado por tipo de trabajo; clic en un día abre su ficha. Arranca el domingo 6/12/2026 y la primera semana completa es del lunes 7 al viernes 11.
 - **Ficha del día**: indicaciones según el puesto, opcionales, RPE (1–10), anotaciones, **cargas de los 6 ejercicios de gimnasia** y peso corporal. Guardado automático.
 - **Progreso**: racha, cumplimiento general y semanal, mapa de constancia, distribución por tipo y evolución de cargas y peso corporal.
 - **El plan**: tablas completas del PDF + calculadora de tiempos objetivo por % de intensidad.
@@ -72,6 +72,6 @@ Aclaraciones: el PDF tiene un typo en el ritmo de fondo de las semanas 4–6 (`4
 
 ## Fechas: importante
 
-El PDF original arranca el **08/12/2025** y termina el **06/02/2026**. Como esa fecha ya pasó, se corrieron **todas las fechas del calendario y de las tablas 371 días** (un año y 6 días) para que la semana tipo coincida con el calendario actual: el plan va del **lunes 14/12/2026 al viernes 12/02/2027** (9 semanas, 61 días). Así, hoy lunes 14/12 es **Gimnasio** y no Domingo de descanso. Los entrenamientos, repeticiones, intensidades y progresiones son exactamente los del PDF; solo cambiaron las fechas de ejecución.
+El PDF original arranca el **08/12/2025** y termina el **06/02/2026**. Como esa fecha ya pasó, se corrieron **todas las fechas del calendario y de las tablas 364 días** (un año menos un día) para que la semana tipo coincida con el calendario actual: la pretemporada **arranca el lunes 07/12/2026** y termina el **viernes 05/02/2027** (9 semanas, 61 días). Por eso el **lunes 14/12/2026 es la semana 2** (gimnasio, `5×8`). Los entrenamientos, repeticiones, intensidades y progresiones son exactamente los del PDF; solo cambiaron las fechas de ejecución.
 
 El PDF original está incluido en `docs/` como fuente de referencia.
