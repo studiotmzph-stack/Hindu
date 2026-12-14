@@ -535,13 +535,43 @@ td:first-child { color: var(--text); font-weight: 650; white-space: nowrap; }
     padding: 12px 14px; gap: 12px; border-right: 0; border-bottom: 1px solid var(--line-soft);
   }
   .brand-sub, .sidebar-card, .sidebar-foot { display: none; }
-  .nav { flex-direction: row; overflow-x: auto; gap: 6px; }
-  .nav-item { flex: 0 0 auto; padding: 9px 11px; font-size: 12.5px; }
-  .nav-item span:last-child { display: none; }
-  .nav-icon { width: 20px; height: 20px; }
-  .topbar { padding: 15px 18px; position: static; }
+  .sidebar {
+    position: sticky; top: 0; z-index: 40;
+    padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
+    background: #0b1119;
+  }
+  .nav {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+    flex-direction: row; justify-content: space-around; gap: 2px;
+    overflow: visible; padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+    background: rgba(11, 17, 25, .97); backdrop-filter: blur(14px);
+    border-top: 1px solid var(--line); border-right: 0;
+  }
+  .nav-item {
+    flex: 1; flex-direction: column; justify-content: center; gap: 3px;
+    padding: 6px 2px; min-height: 52px; font-size: 10.5px; font-weight: 650;
+    text-align: center;
+  }
+  .nav-item span:last-child { display: block; }
+  .nav-icon, .nav-icon svg { width: 20px; height: 20px; }
+  .topbar { padding: 15px 18px; position: static; gap: 8px; }
   .topbar h1 { font-size: 20px; }
-  .content { padding: 18px 14px 50px; }
+  .topbar-kicker { font-size: 9px; letter-spacing: .08em; }
+  .topbar-right { gap: 6px; }
+  .date-pill { padding: 6px 10px; font-size: 11px; }
+  .content { padding: 18px 14px calc(96px + env(safe-area-inset-bottom)); }
+  input, textarea, select { font-size: 16px; }
+  .hero { padding: 20px; }
+  .hero-title { font-size: 23px; }
+  .toast { bottom: calc(86px + env(safe-area-inset-bottom)); }
+  .modal-backdrop { align-items: flex-end; padding: 0; }
+  .modal {
+    width: 100%; max-height: 92vh; border-radius: 20px 20px 0 0; border-bottom: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .modal-foot { padding-bottom: calc(15px + env(safe-area-inset-bottom)); }
+  .modal-head { padding-top: 18px; }
+  .log-head .status-chip { margin-top: 4px; white-space: nowrap; flex-shrink: 0; }
   .cal-cell { min-height: 70px; padding: 5px; }
   .cal-dow div { padding: 8px 2px; font-size: 9px; }
   .cal-chip { font-size: 9px; padding: 2px 5px; }
@@ -549,6 +579,40 @@ td:first-child { color: var(--text); font-weight: 650; white-space: nowrap; }
   .heat { grid-template-columns: 48px repeat(7, 1fr); gap: 4px; }
   .heat-cell { min-height: 22px; }
 }
+
+/* ---------------------------- Registro diario ------------------------------- */
+
+.daily-log .log-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.log-checks { display: flex; flex-direction: column; gap: 1px; margin-top: 14px; }
+.log-check {
+  display: grid; grid-template-columns: 20px 1fr auto; align-items: center; gap: 9px;
+  padding: 8px 0; border-top: 1px solid var(--line-soft); font-size: 12.5px;
+}
+.log-check:first-child { border-top: 0; }
+.log-check b { font-size: 12px; color: var(--muted); font-weight: 700; text-align: right; }
+.log-check-icon { width: 18px; height: 18px; display: grid; place-items: center; color: var(--muted-2); }
+.log-check-icon svg { width: 15px; height: 15px; }
+.log-check-icon.ok { color: var(--accent); }
+.log-days { display: flex; flex-direction: column; gap: 4px; margin-top: 10px; }
+.log-row { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 8px; }
+.log-day {
+  display: flex; align-items: center; gap: 9px; min-width: 0;
+  background: #0e1620; border: 1px solid var(--line-soft); border-radius: 8px;
+  padding: 7px 10px; text-align: left; font-size: 12px; transition: .14s;
+}
+.log-day:hover { border-color: var(--accent); }
+.log-day b { font-size: 12px; }
+.log-day span { color: var(--muted); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.log-status { font-size: 10.5px; font-weight: 750; color: var(--muted); padding: 3px 7px; border-radius: 99px; border: 1px solid var(--line); white-space: nowrap; }
+.log-status.ok { color: #8ee9bb; border-color: rgba(70, 201, 139, .4); background: var(--accent-soft); }
+.log-status.warn { color: #ff9ba3; border-color: rgba(255, 122, 133, .35); background: rgba(255, 122, 133, .08); }
+.log-mark {
+  width: 28px; height: 28px; display: grid; place-items: center;
+  border: 1px solid rgba(70, 201, 139, .35); border-radius: 7px;
+  background: var(--accent-soft); color: var(--accent);
+}
+.log-mark:hover { background: rgba(70, 201, 139, .24); }
+.log-mark svg { width: 14px; height: 14px; }
 
 /* ---------------------------- Registro de pesos ---------------------------- */
 

@@ -76,6 +76,9 @@
 
   let S = loadState();
   let currentView = 'hoy';
+  let lastSyncTime = new Date();
+  let renderedDate = null;
+  let swReg = null;
   let calMonth = null;
   let modalDate = null;
   let openAcc = new Set(['fondo']);
@@ -161,6 +164,7 @@
     const week = D.inPlan(t) ? D.weekOf(t) : null;
     document.getElementById('topbarTitle').textContent = { hoy: 'Hoy', calendario: 'Calendario', progreso: 'Progreso', plan: 'El plan', ajustes: 'Ajustes' }[currentView] || 'Hoy';
     document.getElementById('topbarKicker').textContent = week ? 'PRETEMPORADA 2026 · SEMANA ' + week : 'PRETEMPORADA 2026 · 08/12/25 → 06/02/26';
+    document.title = 'Pretempo 2026 · ' + (D.inPlan(t) ? (isDone(t) ? 'Hecho hoy' : 'Pendiente hoy') : 'Registro diario');
     document.getElementById('topbarDate').innerHTML = '<strong>' + cap(D.DAY_NAMES[D.dowOf(t)]) + '</strong> · ' + shortDate(t);
     document.getElementById('todayBtn').innerHTML = icon('calendarCheck');
     document.getElementById('sidebarPos').textContent = (S.profile.name ? S.profile.name + ' · ' : '') + (D.POSITIONS.find(p => p.id === S.profile.position) || D.POSITIONS[0]).label;
@@ -180,6 +184,8 @@
   }
 
   function renderView() {
+    renderedDate = todayStr();
+    lastSyncTime = new Date();
     renderChrome();
     if (currentView === 'hoy') renderHoy();
     else if (currentView === 'calendario') renderCalendario();
@@ -206,6 +212,64 @@
     return '<div class="' + (extraClass || 'note-box') + '">' + session.notes.map(n => '<p>' + esc(n) + '</p>').join('') + '</div>';
   }
 
+  function dailyLog(t) {
+    const s = D.getSession(t, S.profile.position);
+    const e = entry(t) || {};
+    const inPlan = D.inPlan(t);
+    const loads = e.loads || {};
+    const gymItems = s.type === 'gym' ? s.items : [];
+    const loadCount = gymItems.filter(it => loads[it.name] !== undefined && loads[it.name] !== null && String(loads[it.name]).trim() !== '').length;
+    const opts = e.optional || [];
+    const bw = e.bodyWeight;
+
+    const checks = [];
+    if (inPlan && s.type !== 'descanso') {
+      checks.push({ label: 'Entrenamiento del día', value: s.title, ok: !!e.done });
+      if (gymItems.length) checks.push({ label: 'Cargas registradas', value: loadCount + ' / ' + gymItems.length, ok: loadCount > 0 });
+      if (s.optional.length) checks.push({ label: 'Opcionales', value: opts.length + ' / ' + s.optional.length, ok: opts.length > 0 });
+    } else if (inPlan) {
+      checks.push({ label: 'Descanso programado', value: e.done ? 'Registrado' : 'Sin registrar', ok: !!e.done });
+    }
+    checks.push({ label: 'Peso corporal', value: bw ? bw + ' kg' : 'Sin registrar', ok: !!bw });
+    checks.push({ label: 'Anotaciones', value: hasNotes(t) ? 'Guardadas' : 'Sin notas', ok: hasNotes(t) });
+
+    const checkRows = checks.map(c =>
+      '<div class="log-check"><span class="log-check-icon' + (c.ok ? ' ok' : '') + '">' + icon(c.ok ? 'check' : 'circle') + '</span>' +
+      '<span>' + esc(c.label) + '</span><b>' + esc(c.value) + '</b></div>'
+    ).join('');
+
+    const anchor = t > D.END ? D.END : (t < D.START ? D.addDays(D.START, 6) : t);
+    const recent = [];
+    for (let i = 0; i < 7; i++) {
+      const d = D.addDays(anchor, -i);
+      if (D.inPlan(d)) recent.push(d);
+    }
+    const recentRows = recent.map(d => {
+      const ss = D.getSession(d, S.profile.position);
+      const done = isDone(d);
+      const pending = d < todayStr() && !done && ss.type !== 'descanso';
+      return '<div class="log-row">' +
+        '<button class="log-day" data-action="open-day" data-date="' + d + '">' +
+        '<b>' + cap(D.DAY_SHORT[ss.dow]) + ' ' + Number(d.slice(8)) + '</b><span>' + esc(ss.short) + '</span></button>' +
+        '<span class="log-status' + (done ? ' ok' : (pending ? ' warn' : '')) + '">' +
+        (done ? 'Hecho' : (pending ? 'Pendiente' : (ss.type === 'descanso' ? 'Descanso' : 'Hoy'))) + '</span>' +
+        (pending ? '<button class="log-mark" data-action="quick-complete" data-date="' + d + '" title="Marcar como completado">' + icon('check') + '</button>' : '') +
+        '</div>';
+    }).join('');
+
+    const status = !inPlan ? 'Fuera del plan' : (s.type === 'descanso' ? (e.done ? 'Descanso registrado' : 'Día de descanso') : (e.done ? 'Completado' : 'Pendiente'));
+
+    return '<div class="card side-card daily-log">' +
+      '<div class="log-head"><div><div class="section-title">Registro de hoy</div>' +
+      '<div class="section-sub">Actualizado ' + lastSyncTime.toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' }) + ' · se refresca al abrir la app</div></div>' +
+      '<span class="status-chip' + (e.done ? ' done' : '') + '">' + icon(e.done ? 'check' : 'circle') + status + '</span></div>' +
+      '<div class="log-checks">' + checkRows + '</div>' +
+      '<button class="btn btn-sm" style="margin-top:12px" data-action="open-day" data-date="' + t + '">' + icon('note') + ' Abrir detalle del día</button>' +
+      '<div class="mini-label" style="margin-top:18px">ÚLTIMOS DÍAS DEL PLAN</div>' +
+      '<div class="log-days">' + recentRows + '</div>' +
+      '</div>';
+  }
+
   function sideStack(st, t) {
     const weekNow = D.inPlan(t) ? D.weekOf(t) : null;
     const strip = st.weeks.map(w =>
@@ -216,6 +280,7 @@
     const next = D.allDays().find(d => d > t && D.getSession(d, S.profile.position).type !== 'descanso' && !isDone(d));
 
     return '<div class="side-stack">' +
+      dailyLog(t) +
       '<div class="card side-card">' +
         '<div class="section-title">Tu disciplina</div>' +
         '<div class="stat-row"><span class="stat-label">Racha actual</span><span class="stat-num">' + st.current + '<small> días</small></span></div>' +
@@ -747,6 +812,16 @@
     if (a === 'open-day') { openDay(el.dataset.date || todayStr()); }
     else if (a === 'close-modal') { closeModal(); }
     else if (a === 'toggle-done') { toggleDone(el.dataset.date || modalDate || todayStr()); }
+    else if (a === 'quick-complete') {
+      const d = el.dataset.date;
+      const ent = ensureEntry(d);
+      ent.done = true;
+      ent.at = new Date().toISOString();
+      save();
+      if (modalDate === d) renderModal();
+      renderView();
+      toast(shortDate(d) + ' marcado como completado');
+    }
     else if (a === 'goto-calendario') { setView('calendario'); }
     else if (a === 'cal-prev') {
       const [y, m] = calMonth.split('-').map(Number);
@@ -869,15 +944,42 @@
 
   /* -------------------------------- Inicio ---------------------------------- */
 
+  function refreshOnEntry() {
+    const t = todayStr();
+    const active = document.activeElement;
+    const typing = active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA');
+    const changed = t !== renderedDate;
+    if (typing && !changed) return;
+    renderView();
+    if (changed) toast('Nuevo día: ' + longDate(t));
+    if (swReg) swReg.update().catch(() => {});
+  }
+
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshOnEntry(); });
+  window.addEventListener('focus', refreshOnEntry);
+
   document.querySelectorAll('.nav-icon').forEach(el => { el.innerHTML = icon(el.dataset.icon); });
   document.querySelector('[data-action="close-modal"]').innerHTML = icon('x');
-  if (!D.inPlan(todayStr())) currentView = 'calendario';
   renderView();
 
   // Instalable como app en el celular (solo cuando se sirve por http/https).
   if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
+    const hadController = !!navigator.serviceWorker.controller;
+    let reloading = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (hadController && !reloading) { reloading = true; location.reload(); }
+    });
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('sw.js').catch(() => {});
+      navigator.serviceWorker.register('sw.js').then(reg => {
+        swReg = reg;
+        reg.addEventListener('updatefound', () => {
+          const worker = reg.installing;
+          if (worker) worker.addEventListener('statechange', () => {
+            if (worker.state === 'installed' && navigator.serviceWorker.controller) toast('Instalando versión actualizada…');
+          });
+        });
+        reg.update().catch(() => {});
+      }).catch(() => {});
     });
   }
 })();

@@ -34,6 +34,13 @@ La app es una **PWA**: se instala como una app más del teléfono y funciona sin
 
 Los datos se guardan en el dispositivo (`localStorage`); no se suben a ningún servidor. Para pasarlos a otro equipo usá **Ajustes → Exportar JSON** y después **Importar JSON**.
 
+## Uso diario en el celular
+
+- La app abre siempre en **Hoy** con lo que toca entrenar ese día y el **registro actualizado**: entrenamiento, cargas, peso corporal, anotaciones y los últimos días del plan con sus pendientes.
+- El registro se **refresca automáticamente cada vez que volvés a la app** (incluso si cambió de día) y al abrirla se descarga la última versión del plan. Si hay una actualización, se instala y recarga sola.
+- En el celular la navegación es una **barra inferior fija** con Hoy, Calendario, Progreso, El plan y Ajustes; los diálogos se abren como hoja desde abajo y los campos son táctiles (sin zoom involuntario en iOS).
+- Para usar el plan histórico cuando la fecha real está fuera del período, fijá una fecha en **Ajustes → Fecha de referencia**. Si la dejás vacía, «Hoy» sigue la fecha real del dispositivo.
+
 ## 5. Qué incluye
 
 - **Hoy**: entrenamiento del día con las indicaciones del PDF, marcado de completado, anotaciones rápidas y peso corporal.
