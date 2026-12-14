@@ -63,10 +63,13 @@
       if (!raw) return defaultState();
       const p = JSON.parse(raw);
       const base = defaultState();
+      const settings = { ...base.settings, ...(p.settings || {}) };
+      // Fechas fijadas con el plan anterior se descartan para no mostrar un día viejo.
+      if (settings.referenceDate && (settings.referenceDate < D.START || settings.referenceDate > D.END)) settings.referenceDate = '';
       return {
         version: 1,
         profile: { ...base.profile, ...(p.profile || {}) },
-        settings: { ...base.settings, ...(p.settings || {}) },
+        settings,
         entries: (p.entries && typeof p.entries === 'object') ? p.entries : {}
       };
     } catch (e) {
@@ -163,7 +166,7 @@
     const st = stats();
     const week = D.inPlan(t) ? D.weekOf(t) : null;
     document.getElementById('topbarTitle').textContent = { hoy: 'Hoy', calendario: 'Calendario', progreso: 'Progreso', plan: 'El plan', ajustes: 'Ajustes' }[currentView] || 'Hoy';
-    document.getElementById('topbarKicker').textContent = week ? 'PRETEMPORADA 2026 · SEMANA ' + week : 'PRETEMPORADA 2026 · 08/12/25 → 06/02/26';
+    document.getElementById('topbarKicker').textContent = week ? 'PRETEMPORADA 2026 · SEMANA ' + week : 'PRETEMPORADA 2026 · ' + shortDate(D.START) + ' → ' + shortDate(D.END);
     document.title = 'Pretempo 2026 · ' + (D.inPlan(t) ? (isDone(t) ? 'Hecho hoy' : 'Pendiente hoy') : 'Registro diario');
     document.getElementById('topbarDate').innerHTML = '<strong>' + cap(D.DAY_NAMES[D.dowOf(t)]) + '</strong> · ' + shortDate(t);
     document.getElementById('todayBtn').innerHTML = icon('calendarCheck');
@@ -314,7 +317,7 @@
     if (!inPlan) {
       left = '<div class="card empty-state">' + icon('calendar') +
         '<h3>El plan no cubre esta fecha</h3>' +
-        '<p>La pretemporada va del 08/12/2025 al 06/02/2026. Podés navegar el calendario, consultar el plan o registrar igual esta fecha.</p>' +
+        '<p>La pretemporada va del ' + shortDate(D.START) + ' al ' + shortDate(D.END) + '. Podés navegar el calendario, consultar el plan o registrar igual esta fecha.</p>' +
         '<button class="btn btn-primary" data-action="open-day" data-date="' + t + '">' + icon('note') + ' Registrar este día</button> ' +
         '<button class="btn" data-action="goto-calendario">' + icon('calendar') + ' Ver calendario</button>' +
         '</div>';
@@ -518,7 +521,7 @@
     el.innerHTML =
       '<div class="stats-grid">' + cards + '</div>' +
       '<div class="panel card" style="margin-top:18px">' +
-        '<div class="panel-head"><div><div class="section-title">Cumplimiento por semana</div><div class="section-sub">7 días por semana, del 08/12/2025 al 06/02/2026</div></div></div>' +
+        '<div class="panel-head"><div><div class="section-title">Cumplimiento por semana</div><div class="section-sub">7 días por semana, del ' + shortDate(D.START) + ' al ' + shortDate(D.END) + '</div></div></div>' +
         '<div class="bars">' + bars + '</div>' +
       '</div>' +
       '<div class="panel card">' +
@@ -671,7 +674,7 @@
               '<button class="btn btn-sm" data-action="import-json">' + icon('upload') + ' Importar JSON</button>' +
               '<button class="btn btn-sm" data-action="export-csv">' + icon('download') + ' Exportar CSV</button>' +
             '</div></div>' +
-            '<div class="setting-row"><div class="setting-label">Plan cubierto</div><div class="setting-help">08/12/2025 → 06/02/2026 · 9 semanas · 61 días</div></div>' +
+            '<div class="setting-row"><div class="setting-label">Plan cubierto</div><div class="setting-help">' + shortDate(D.START) + ' → ' + shortDate(D.END) + ' · 9 semanas · 61 días</div></div>' +
           '</div>' +
           '<div class="card panel danger-zone" style="margin-top:18px">' +
             '<div class="section-title" style="color:#ff9ba3">Zona de riesgo</div>' +
